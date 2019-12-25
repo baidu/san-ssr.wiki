@@ -6,5 +6,7 @@ ssr 接口也是兼容 san 的，所以理论上 san 组件代码不需要迁移
 
 至此项目应该已经可以跑起来了。要发挥 san-ssr 的最大潜力，后续可以做以下改动：
 
-1. 迁移 `compileToSource` 和 `compileToRenderer` 到 `SanProject` 对象。它有更丰富的 API，有更多的参数和方法。
+1. 迁移 `compileToSource` 和 `compileToRenderer` 到 [SanProject][SanProject] 对象。它有更丰富的 API，有更多的参数和方法。
 2. 迁移 San 组件代码到 TypeScript，这样 san-ssr 可以正确地找到依赖并一同打包它们。
+
+[SanProject]: https://searchfe.github.io/san-ssr/classes/_models_san_project_.sanproject.html
