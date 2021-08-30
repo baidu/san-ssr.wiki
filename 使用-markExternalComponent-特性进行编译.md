@@ -32,9 +32,11 @@ compileToSource(MyCompoentStr)
 
 # Class 作为输入存在的问题
 
-使用 Class 作为数据，要求所有依赖（子组件、工具库等）是存在的，因为我们需要直接 require 该组件。这使得我们大多数情况下只能在生产环境中进行组件的编译工作。
+当使用 Class 作为输入时，我们需要在编译阶段直接 require 该组件，因此所有依赖（子组件、工具库等）此时都需要是可被引用到的。
 
-基于 San-SSR 最新提供的 markExternalComponet 特性，我们可以在本地进行组件编译。
+由于我们的组件可能分布于多个代码库，因此大多数情况下只能在生产环境中进行组件的编译工作。markExternalComponet 的引入就是为了解决该问题。
+
+基于 San-SSR 最新提供的 markExternalComponet 特性，我们可以在本地进行组件的编译工作。
 
 # 快速上手
 
