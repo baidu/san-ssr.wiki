@@ -38,7 +38,7 @@ fs.writeFileSync(path.resolve(__dirname, './output.js'), res)
 const Component = require('./component')
 const render = require('./output')
 
-const html = render({}, { ComponentClass: Component }
+const html = render({}, { ComponentClass: Component })
 ```
 
 # 与 markExternalComponent 特性配合使用
@@ -51,14 +51,16 @@ const render = require('./output')
 
 const html = render({}, {
     ComponentClass: Component,
-    context: {
-        customSSRFilePath ({ specifier }) {
-            if (specifier.endsWith('childA.san')) {
-                return specifier + '.ssr'
+    parentCtx: {
+        context: {
+            customSSRFilePath ({ specifier }) {
+                if (specifier.endsWith('childA.san')) {
+                    return specifier + '.ssr'
+                }
             }
         }
     }
-}
+})
 ```
 
 如果我们想要完全改变子组件的路径，则可以再配合 `customComponentFilePath` 方法，替换所使用的子组件类：
@@ -69,20 +71,22 @@ const render = require('./output')
 
 const html = render({}, {
     ComponentClass: Component,
-    context: {
-        customSSRFilePath ({ specifier, id, tagName }) {
-            if (specifier.endsWith('childA.san')) {
-                return specifier + '.ssr'
-            }
-        },
-        customComponentFilePath ({ specifier, id, tagName }) {
-            if (specifier === './childA.san') {
-                if (tagName === 'x-b') {
-                    return path.resolve(__dirname, './childB.san')
+    parentCtx: {
+        context: {
+            customSSRFilePath ({ specifier, id, tagName }) {
+                if (specifier.endsWith('childA.san')) {
+                    return specifier + '.ssr'
                 }
-                return path.resolve(__dirname, './childA.san')
-            }
-        },
+            },
+            customComponentFilePath ({ specifier, id, tagName }) {
+                if (specifier === './childA.san') {
+                    if (tagName === 'x-b') {
+                        return path.resolve(__dirname, './childB.san')
+                    }
+                    return path.resolve(__dirname, './childA.san')
+                }
+            },
+        }
     }
-}
+})
 ```
