@@ -1,3 +1,5 @@
+# San SSR 与 San 版本号的对应
+
 在 San-SSR 的 v5.4.0 及以前，San-SSR 与 San 的版本是没有严格对应关系的。为了更好的明确 San-SSR 所支持的 San 版本，San-SSR 将在 5.4.0 之后进行版本的收敛。
 
 具体规则为：
